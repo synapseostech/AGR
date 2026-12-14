@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/utils';
 import PageHero from '@/components/PageHero';
 import TickerBanner from '@/components/TickerBanner';
 import { fetchPublicCms, type PublicEvent } from '@/lib/public-cms';
+import MediaVideo from '@/components/media/MediaVideo';
 import styles from './EventsPage.module.css';
 
 const DonationModal = lazy(() => import('@/components/DonationModal'));
@@ -71,7 +72,7 @@ function EventDetailModal({ event, onClose, onDonate }: { event: Event | null; o
                                 {event.gallery.map((item) => (
                                     <figure key={item.id} className={styles.eventGalleryItem}>
                                         {item.type === 'video' ? (
-                                            <video src={item.url} controls playsInline className={styles.eventGalleryMedia} />
+                                            <MediaVideo src={item.url} className={styles.eventGalleryMedia} />
                                         ) : (
                                             <img src={item.url} alt={item.description || event.title} className={styles.eventGalleryMedia} loading="lazy" />
                                         )}
