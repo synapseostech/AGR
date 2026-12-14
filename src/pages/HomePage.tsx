@@ -127,6 +127,8 @@ export default function HomePage() {
                     </div>
 
                     <figure className={styles.heroVisual}>
+                        {/* Blurred copy fills the frame so the real photo can show uncropped at its own proportions. */}
+                        <img src={heroImage?.url || '/images/hero-bg.jpg'} alt="" aria-hidden="true" className={styles.heroBackdrop} />
                         <img
                             src={heroImage?.url || '/images/hero-bg.jpg'}
                             alt={heroImage?.description || 'Students gathered in a classroom for a community session'}
