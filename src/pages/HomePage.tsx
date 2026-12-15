@@ -7,6 +7,7 @@ import AnimatedCounter from '@/components/AnimatedCounter';
 import EmpowerSlogan from '@/components/EmpowerSlogan';
 import { fetchPublicCms } from '@/lib/public-cms';
 import type { PublicMediaItem } from '@/lib/public-media';
+import MediaVideo from '@/components/media/MediaVideo';
 
 const DonationModal = lazy(() => import('@/components/DonationModal'));
 
@@ -254,7 +255,7 @@ export default function HomePage() {
                         {media.map((item) => (
                             <figure key={item.id} className={styles.galleryItem}>
                                 {item.type === 'video' ? (
-                                    <video src={item.url} controls playsInline className={styles.galleryMedia} />
+                                    <MediaVideo src={item.url} className={styles.galleryMedia} />
                                 ) : (
                                     <img src={item.url} alt={item.description || 'African Girl Rise gallery moment'} className={styles.galleryMedia} loading="lazy" />
                                 )}

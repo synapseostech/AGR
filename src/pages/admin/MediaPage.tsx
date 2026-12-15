@@ -3,6 +3,7 @@ import { Trash2, Upload } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { getMediaTypeForUpload, MAX_MEDIA_FILE_BYTES } from '@/lib/media';
 import styles from './MediaPage.module.css';
+import MediaVideo from '@/components/media/MediaVideo';
 
 type MediaItem = {
     id: string; url: string; type: 'image' | 'video'; description: string | null;
@@ -199,7 +200,7 @@ export default function AdminMediaPage() {
                                     {item.type === 'image' ? (
                                         <img src={item.url} alt={item.description || 'Media item'} className={styles.previewImage} />
                                     ) : (
-                                        <video src={item.url} controls playsInline className={styles.previewImage} />
+                                        <MediaVideo src={item.url} className={styles.previewImage} />
                                     )}
                                     <button
                                         type="button"

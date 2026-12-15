@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero';
 import { fetchPublicCms } from '@/lib/public-cms';
 import type { PublicMediaItem } from '@/lib/public-media';
 import styles from './GalleryPage.module.css';
+import MediaVideo from '@/components/media/MediaVideo';
 
 type GalleryMedia = PublicMediaItem;
 
@@ -116,7 +117,7 @@ export default function GalleryPage() {
                                 <figure key={`${item.eventTitle || 'gallery'}-${item.id}`} className={styles.mediaCard}>
                                     <div className={styles.mediaFrame}>
                                         {item.type === 'video' ? (
-                                            <video src={item.url} controls playsInline className={styles.media} />
+                                            <MediaVideo src={item.url} className={styles.media} />
                                         ) : (
                                             <img src={item.url} alt={item.description || item.eventTitle || 'African Girl Rise gallery image'} className={styles.media} loading="lazy" />
                                         )}
