@@ -12,7 +12,6 @@ import {
     AlertCircle,
     Save
 } from 'lucide-react';
-import { uploadAdminMedia } from '@/lib/admin-upload';
 import styles from './ProjectsPage.module.css';
 
 type ProjectItem = { 
@@ -67,10 +66,15 @@ export default function AdminProjectsPage() {
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files || e.target.files.length === 0) return;
         setUploadingImage(true);
+        const uploadData = new FormData();
+        uploadData.append('file', e.target.files[0]);
+        uploadData.append('description', `Project image for pillar ${editingPillar}`);
         try {
-            const { url } = await uploadAdminMedia(e.target.files[0], { register: false });
-            setFormData(prev => ({ ...prev, image_url: url }));
-        } catch (err) { alert(err instanceof Error ? err.message : 'Upload error'); }
+            const res = await fetch('/api/admin/media', { method: 'POST', body: uploadData });
+            const data = await res.json();
+            if (res.ok && data.media?.url) setFormData(prev => ({ ...prev, image_url: data.media.url }));
+            else alert(data.error || 'Failed to upload image.');
+        } catch { alert('Upload error'); }
         finally { setUploadingImage(false); if (fileInputRef.current) fileInputRef.current.value = ''; }
     };
 

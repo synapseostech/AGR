@@ -53,16 +53,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     try {
         if (req.method === 'GET') {
-            const baseColumns = 'id, url, type, description, event_id, created_at, events(id, title, status)';
-            let result = await supabase
+            const { data, error } = await supabase
                 .from('media')
-                .select(`${baseColumns}, album_id`)
+                .select('id, url, type, description, event_id, created_at, events(id, title, status)')
                 .order('created_at', { ascending: false });
-            if (result.error) {
-                // album_id column is missing until the albums migration is applied.
-                result = await supabase.from('media').select(baseColumns).order('created_at', { ascending: false }) as typeof result;
-            }
-            const { data, error } = result;
             if (error) return res.status(500).json({ error: error.message });
             return res.json({ media: (data || []).map(item => normalizeMediaUrls(item, ['url'])) });
         }
@@ -116,20 +110,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 const url = normalizeMediaUrl(publicData.publicUrl);
                 if (!url) return res.status(500).json({ error: 'Unable to generate public URL.' });
 
-                // Cover / product images are stored but kept out of the public gallery.
-                if (body.register === false) {
-                    return res.status(201).json({ url, type: mediaType });
-                }
-
                 const eventId = typeof body.event_id === 'string' ? body.event_id.trim() : '';
-                const albumId = typeof body.album_id === 'string' ? body.album_id.trim() : '';
                 const description = typeof body.description === 'string' ? body.description.trim() : '';
                 const { data, error: dbError } = await supabase.from('media').insert({
                     url,
                     type: mediaType,
                     description: description || null,
                     event_id: eventId || null,
-                    ...(albumId ? { album_id: albumId } : {}),
                 }).select('*').single();
 
                 if (dbError) {
@@ -140,27 +127,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             }
 
             return res.status(400).json({ error: 'Unsupported upload action.' });
-        }
-
-        if (req.method === 'PATCH') {
-            const body = parseJsonBody(await readRawBody(req));
-            const ids = Array.isArray(body.ids)
-                ? body.ids.filter((id): id is string => typeof id === 'string' && id.length > 0)
-                : typeof body.id === 'string' ? [body.id] : [];
-            if (ids.length === 0) return res.status(400).json({ error: 'Media id is required.' });
-
-            const updates: Record<string, string | null> = {};
-            if ('album_id' in body) {
-                updates.album_id = typeof body.album_id === 'string' && body.album_id.trim() ? body.album_id.trim() : null;
-            }
-            if ('description' in body) {
-                updates.description = typeof body.description === 'string' && body.description.trim() ? body.description.trim() : null;
-            }
-            if (Object.keys(updates).length === 0) return res.status(400).json({ error: 'Nothing to update.' });
-
-            const { error } = await supabase.from('media').update(updates).in('id', ids);
-            if (error) return res.status(500).json({ error: error.message });
-            return res.json({ success: true, updated: ids.length });
         }
 
         if (req.method === 'DELETE') {

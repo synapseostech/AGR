@@ -23,7 +23,7 @@ export default function PageHero({
     return (
         <section
             className={styles.hero}
-            style={backgroundImage ? { backgroundImage: `url("${backgroundImage}")` } : undefined}
+            style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}
         >
             {darkOverlay && (
                 <div className={`${styles.overlay} ${styles.overlayDark}`} />
