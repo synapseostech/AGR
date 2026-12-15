@@ -5,8 +5,8 @@ import { formatDate } from '@/lib/utils';
 import PageHero from '@/components/PageHero';
 import TickerBanner from '@/components/TickerBanner';
 import { fetchPublicCms, type PublicEvent } from '@/lib/public-cms';
-import MediaVideo from '@/components/media/MediaVideo';
 import styles from './EventsPage.module.css';
+import MediaVideo from '@/components/media/MediaVideo';
 
 const DonationModal = lazy(() => import('@/components/DonationModal'));
 

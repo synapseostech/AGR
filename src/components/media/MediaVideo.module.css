@@ -1,0 +1,20 @@
+.videoFallback {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.4rem;
+    min-height: 220px;
+    width: 100%;
+    padding: 1.5rem;
+    color: #fff;
+    background: linear-gradient(145deg, hsl(var(--clr-accent-pink-raw)) 0%, hsl(var(--clr-accent-purple-raw)) 100%);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.videoFallback small {
+    opacity: 0.8;
+    font-weight: 400;
+    font-size: 0.8rem;
+}

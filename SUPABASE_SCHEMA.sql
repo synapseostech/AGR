@@ -221,6 +221,3 @@ DO $$ BEGIN
         ON storage.objects FOR SELECT TO anon, authenticated
         USING (bucket_id = 'media');
 EXCEPTION WHEN duplicate_object THEN END; $$;
-
-
--- Albums and product catalogue: see supabase/2026-12-albums-and-products.sql

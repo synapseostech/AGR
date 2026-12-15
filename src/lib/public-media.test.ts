@@ -122,18 +122,3 @@ describe('collectPublishedProjects', () => {
         assert.deepEqual(items.map((item) => item.id), ['2', '3']);
     });
 });
-
-describe('groupProductsByCategory', () => {
-    it('puts pads first and groups by category', async () => {
-        const { groupProductsByCategory } = await import('./public-media.ts');
-        const base = { description: null, features: null, sizes: null, price: null, image_url: null };
-        const groups = groupProductsByCategory([
-            { ...base, id: '1', name: 'Kit', category: 'Dignity Kits' },
-            { ...base, id: '2', name: 'Soap', category: 'Soap' },
-            { ...base, id: '3', name: 'Cotton pad', category: 'Reusable Pads' },
-            { ...base, id: '4', name: 'Night pad', category: 'reusable pads' },
-        ]);
-        assert.deepEqual(groups.map((g) => g.category), ['Reusable Pads', 'Dignity Kits', 'Soap']);
-        assert.equal(groups[0].products.length, 2);
-    });
-});

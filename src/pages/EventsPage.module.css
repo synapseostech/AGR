@@ -1,9 +1,7 @@
 .modalImg {
-    display: block;
     width: 100%;
-    height: auto;
-    max-height: 70vh;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
 }
 .modalMeta {
     display: flex;
@@ -29,14 +27,12 @@
     margin-bottom: 1rem;
 }
 .eventGalleryGrid {
-    column-width: 200px;
-    column-gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
 }
 .eventGalleryItem {
-    display: inline-block;
-    width: 100%;
-    margin: 0 0 1rem;
-    break-inside: avoid;
+    margin: 0;
     overflow: hidden;
     border: 1px solid var(--border-color);
     border-radius: 18px;
@@ -44,9 +40,8 @@
 }
 .eventGalleryMedia {
     width: 100%;
-    height: auto;
-    max-height: 70vh;
-    object-fit: contain;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     display: block;
     background: #111;
 }
@@ -145,16 +140,7 @@
 
 .eventCover {
     aspect-ratio: 16/9;
-    overflow: hidden;
     background: #111;
-}
-
-/* Fit the whole cover photo in the card frame instead of cropping it. */
-.eventCover img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
 }
 
 .eventCardBody {
@@ -256,7 +242,7 @@
 
 .modalCover {
     width: 100%;
-    background: #111;
+    aspect-ratio: 21/9;
 }
 
 .modalBody {

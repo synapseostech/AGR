@@ -3,7 +3,6 @@
 }
 
 .summaryBand,
-.albumSection,
 .gallerySection {
     width: min(1280px, calc(100% - 2rem));
     margin: 0 auto;
@@ -17,34 +16,32 @@
 }
 
 .summaryItem {
-    position: relative;
-    padding: 1.4rem 1.5rem;
+    padding: 1.25rem;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
+    border-radius: 18px;
     background:
-        radial-gradient(120% 120% at 100% 0%, hsla(var(--clr-accent-pink-raw) / 0.12), transparent 60%),
+        linear-gradient(145deg, hsla(var(--clr-accent-pink-raw) / 0.1), hsla(var(--clr-accent-cyan-raw) / 0.08)),
         var(--card-bg);
     box-shadow: var(--shadow-soft);
-    text-align: center;
 }
 
 .summaryItem span {
     display: block;
-    color: var(--accent-pink);
+    color: var(--text-primary);
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
-    font-weight: 600;
-    font-style: italic;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
     line-height: 1;
 }
 
 .summaryItem p {
-    margin-top: 0.5rem;
+    margin-top: 0.4rem;
     color: var(--text-secondary);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.gallerySection {
+    padding: 5rem 0 6rem;
 }
 
 .sectionHeader {
@@ -55,195 +52,75 @@
     margin-bottom: 2rem;
 }
 
-.sectionHeader em {
-    color: var(--accent-pink);
-    font-style: italic;
-}
-
-.albumDescription {
-    max-width: 60ch;
-    margin-top: 0.6rem;
-    color: var(--text-secondary);
-}
-
 .headerBadge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     min-height: 42px;
-    padding: 0.6rem 1rem;
+    padding: 0.65rem 0.9rem;
     border: 1px solid var(--border-accent);
     border-radius: 999px;
     color: var(--accent-pink);
-    background: hsla(var(--clr-accent-pink-raw) / 0.08);
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
+    background: hsla(var(--clr-accent-pink-raw) / 0.1);
+    font-weight: 800;
 }
 
-/* ─── Albums ─── */
-.albumSection {
-    padding: 4rem 0 0;
-}
-
-.albumGrid {
+.galleryGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.1rem;
 }
 
-.albumCard {
-    display: grid;
-    gap: 0.75rem;
-    padding: 0.6rem 0.6rem 0.9rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    color: inherit;
-    background: var(--card-bg);
-    box-shadow: var(--shadow-soft);
-    text-align: left;
-    cursor: pointer;
-    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-
-.albumCard:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-glow);
-}
-
-.albumCardActive {
-    border-color: var(--accent-pink);
-    box-shadow: 0 0 0 3px hsla(var(--clr-accent-pink-raw) / 0.18), var(--shadow-soft);
-}
-
-.albumCover {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    aspect-ratio: 1 / 1;
-    border-radius: calc(var(--radius-lg) - 6px);
-    color: var(--accent-pink);
-    background: var(--gradient-panel);
-}
-
-.albumCover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--transition-slow);
-}
-
-.albumCard:hover .albumCover img {
-    transform: scale(1.05);
-}
-
-.albumMeta {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0 0.4rem;
-}
-
-.albumMeta strong {
-    color: var(--text-primary);
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.albumMeta span {
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-/* ─── Media grid ─── */
-.gallerySection {
-    padding: 4rem 0 6rem;
-}
-
-/* Masonry columns let every photo keep its original proportions — nothing is cropped. */
-.masonry {
-    column-width: 300px;
-    column-gap: 1.1rem;
-}
-
 .mediaCard {
-    display: inline-block;
-    width: 100%;
-    margin: 0 0 1.1rem;
+    margin: 0;
     overflow: hidden;
-    break-inside: avoid;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     background: var(--card-bg);
     box-shadow: var(--shadow-soft);
-    transition: box-shadow var(--transition-base), transform var(--transition-base);
-}
-
-.mediaCard:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-strong);
 }
 
 .mediaFrame {
     position: relative;
     overflow: hidden;
-    background: var(--surface-elevated);
-}
-
-.mediaButton {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: zoom-in;
+    background: #0d1320;
 }
 
 .media {
-    display: block;
     width: 100%;
-    height: auto;
-    max-height: 80vh;
-    object-fit: contain;
-    background: #140a0f;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
 .eventPill {
     position: absolute;
     left: 0.8rem;
-    top: 0.8rem;
+    bottom: 0.8rem;
     max-width: calc(100% - 1.6rem);
-    padding: 0.4rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.5rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     color: #ffffff;
-    background: hsla(var(--clr-accent-pink-raw) / 0.72);
+    background: rgba(8, 17, 31, 0.72);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 0.8rem;
+    font-weight: 800;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    pointer-events: none;
 }
 
 .caption {
     display: grid;
-    gap: 0.45rem;
-    padding: 1rem 1.1rem 1.15rem;
+    gap: 0.55rem;
+    padding: 1rem;
 }
 
 .caption strong {
     color: var(--text-primary);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: 0.98rem;
+    line-height: 1.45;
 }
 
 .caption span {
@@ -251,7 +128,8 @@
     align-items: center;
     gap: 0.4rem;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.86rem;
+    font-weight: 700;
 }
 
 .statePanel {
@@ -261,35 +139,26 @@
     min-height: 260px;
     padding: 2rem;
     border: 1px dashed var(--border-strong);
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     color: var(--text-secondary);
     background: var(--card-bg);
     text-align: center;
-    font-weight: 500;
+    font-weight: 800;
 }
 
 .statePanel svg {
-    color: var(--accent-pink);
+    color: var(--accent-cyan);
 }
 
 @media (max-width: 768px) {
     .summaryBand,
-    .albumSection,
     .gallerySection {
-        width: min(1280px, calc(100% - 1.5rem));
+        width: min(1280px, calc(100% - 1rem));
     }
 
-    .summaryBand {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.6rem;
-    }
-
-    .summaryItem {
-        padding: 1rem 0.6rem;
-    }
-
-    .albumGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .summaryBand,
+    .galleryGrid {
+        grid-template-columns: 1fr;
     }
 
     .sectionHeader {
