@@ -16,6 +16,7 @@ import {
     Clock
 } from 'lucide-react';
 import { formatDate, safeDate } from '@/lib/utils';
+import { AdminSessionExpiredError, uploadAdminMedia } from '@/lib/admin-upload';
 import styles from './EventsPage.module.css';
 
 type GalleryImage = { id: string; url: string; description: string };
@@ -111,31 +112,25 @@ export default function AdminEventsPage() {
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files || e.target.files.length === 0) return;
         setUploadingImage(true);
-        const uploadData = new FormData();
-        uploadData.append('file', e.target.files[0]);
-        uploadData.append('description', `Cover image for event: ${formData.title || 'Untitled'}`);
         try {
-            const res = await fetch('/api/admin/media', { method: 'POST', body: uploadData });
-            const data = await res.json();
-            if (res.ok && data.media?.url) setFormData(prev => ({ ...prev, cover_image: data.media.url }));
-            else alert(data.error || 'Failed to upload image.');
-        } catch { alert('Upload error'); }
+            // Cover images are stored but kept out of the public gallery.
+            const { url } = await uploadAdminMedia(e.target.files[0], { register: false });
+            setFormData(prev => ({ ...prev, cover_image: url }));
+        } catch (err) {
+            if (!(err instanceof AdminSessionExpiredError)) alert(err instanceof Error ? err.message : 'Failed to upload image.');
+        }
         finally { setUploadingImage(false); if (fileInputRef.current) fileInputRef.current.value = ''; }
     };
 
     const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!editId || !e.target.files || e.target.files.length === 0) return;
         setUploadingGallery(true);
-        const uploadData = new FormData();
-        uploadData.append('file', e.target.files[0]);
-        uploadData.append('description', `Gallery photo — ${formData.title}`);
-        uploadData.append('event_id', editId);
         try {
-            const res = await fetch('/api/admin/media', { method: 'POST', body: uploadData });
-            const data = await res.json();
-            if (res.ok && data.media) setGallery(prev => [...prev, data.media]);
-            else alert(data.error || 'Failed to upload gallery image.');
-        } catch { alert('Upload error'); }
+            const { media } = await uploadAdminMedia(e.target.files[0], { description: `Gallery photo — ${formData.title}`, eventId: editId });
+            if (media) setGallery(prev => [...prev, media as (typeof prev)[number]]);
+        } catch (err) {
+            if (!(err instanceof AdminSessionExpiredError)) alert(err instanceof Error ? err.message : 'Failed to upload gallery image.');
+        }
         finally { setUploadingGallery(false); if (galleryInputRef.current) galleryInputRef.current.value = ''; }
     };
 

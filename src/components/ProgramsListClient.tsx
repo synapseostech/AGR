@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from '../pages/ProgramsPage.module.css';
 import { fetchPublicCms, type PublicProject } from '@/lib/public-cms';
+import CirclePanel, { CIRCLE_TONES } from '@/components/CirclePanel';
+
+import { resolveProgramPhoto } from '@/lib/program-photos';
 
 // Reusing the same PROGRAMS array
 const PROGRAMS = [
@@ -147,6 +150,7 @@ const PROGRAMS = [
 export default function ProgramsListClient() {
     const [expandedId, setExpandedId] = useState<string | null>(null);
     const [cmsProjects, setCmsProjects] = useState<PublicProject[]>([]);
+    const [siteImages, setSiteImages] = useState<Record<string, string>>({});
     const toggle = (id: string) => setExpandedId(prev => prev === id ? null : id);
 
     useEffect(() => {
@@ -154,7 +158,9 @@ export default function ProgramsListClient() {
 
         fetchPublicCms()
             .then((data) => {
-                if (mounted) setCmsProjects(data.projects);
+                if (!mounted) return;
+                setCmsProjects(data.projects);
+                setSiteImages(data.siteImages);
             })
             .catch(() => {
                 if (mounted) setCmsProjects([]);
@@ -179,12 +185,20 @@ export default function ProgramsListClient() {
                 <div className={styles.cmsProjects}>
                     <p className="subheading">Published by the team</p>
                     <h3 className={styles.cmsProjectsTitle}>Latest programme updates</h3>
-                    <div className={styles.cmsGrid}>
-                        {cmsProjects.map((project) => (
+                    <div className={styles.circleList}>
+                        {cmsProjects.map((project, index) => project.image_url ? (
+                            <CirclePanel
+                                key={project.id}
+                                image={project.image_url}
+                                imageAlt={project.title}
+                                tone={CIRCLE_TONES[(index + 2) % CIRCLE_TONES.length]}
+                                side={index % 2 === 0 ? 'right' : 'left'}
+                                title={project.title}
+                            >
+                                {project.description && <p>{project.description}</p>}
+                            </CirclePanel>
+                        ) : (
                             <article key={project.id} className={styles.cmsCard}>
-                                {project.image_url && (
-                                    <img src={project.image_url} alt={project.title} className={styles.cmsImage} />
-                                )}
                                 <div className={styles.cmsBody}>
                                     <h4 className={styles.cmsTitle}>{project.title}</h4>
                                     {project.description && <p className={styles.cmsDescription}>{project.description}</p>}
@@ -194,45 +208,57 @@ export default function ProgramsListClient() {
                     </div>
                 </div>
             )}
-            {PROGRAMS.map(program => (
-                <div key={program.id} className={styles.programCard}>
-                    <div id={program.id} className={styles.programAnchor} aria-hidden="true" />
-                    <div className={styles.programCardInner}>
-                        <span className={styles.programNumber}>{program.number}</span>
-                        <div className={styles.programBody}>
-                            <h3 className={styles.programTitle}>{program.title}</h3>
-                            <p className={styles.programTagline}>{program.tagline}</p>
-                            <p className={styles.programSummary}>{program.summary}</p>
 
-                            <div className={styles.programStatRow}>
-                                {program.stats.map((stat, i) => (
-                                    <div key={i} className={styles.programStatItem}>
-                                        <span className={styles.programStatValue}>{stat.value}</span>
-                                        <span className={styles.programStatLabel}>{stat.label}</span>
-                                    </div>
-                                ))}
-                            </div>
+            <div className={styles.circleList}>
+                {PROGRAMS.map((program, index) => {
+                    const photo = resolveProgramPhoto(program.id, siteImages);
+                    const expanded = expandedId === program.id;
+                    return (
+                        <article key={program.id} className={styles.programBlock}>
+                            <div id={program.id} className={styles.programAnchor} aria-hidden="true" />
+                            <CirclePanel
+                                image={photo.src}
+                                imageAlt={photo.alt}
+                                tone={CIRCLE_TONES[index % CIRCLE_TONES.length]}
+                                side={index % 2 === 0 ? 'left' : 'right'}
+                                eyebrow={program.number}
+                                title={program.title}
+                                actions={(
+                                    <>
+                                        <Link to={program.href}>Full Program →</Link>
+                                        <button type="button" onClick={() => toggle(program.id)} aria-expanded={expanded}>
+                                            {expanded ? 'Show Less ↑' : 'Read More ↓'}
+                                        </button>
+                                    </>
+                                )}
+                            >
+                                <p>{program.tagline}</p>
+                            </CirclePanel>
 
-                            {expandedId === program.id && (
-                                <div className={styles.programDetail}>
-                                    {program.detail.map((line, i) => (
-                                        <p key={i} className={styles.programDetailLine}>{line}</p>
+                            <div className={styles.programDetails}>
+                                <p className={styles.programSummary}>{program.summary}</p>
+
+                                <div className={styles.programStatRow}>
+                                    {program.stats.map((stat, i) => (
+                                        <div key={i} className={styles.programStatItem}>
+                                            <span className={styles.programStatValue}>{stat.value}</span>
+                                            <span className={styles.programStatLabel}>{stat.label}</span>
+                                        </div>
                                     ))}
                                 </div>
-                            )}
 
-                            <div className={styles.programActionRow}>
-                                <button className={styles.programReadMore} onClick={() => toggle(program.id)}>
-                                    {expandedId === program.id ? 'Show Less ↑' : 'Read More ↓'}
-                                </button>
-                                <Link to={program.href} className={styles.programExploreLink}>
-                                    Full Program →
-                                </Link>
+                                {expanded && (
+                                    <div className={styles.programDetail}>
+                                        {program.detail.map((line, i) => (
+                                            <p key={i} className={styles.programDetailLine}>{line}</p>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
-                        </div>
-                    </div>
-                </div>
-            ))}
+                        </article>
+                    );
+                })}
+            </div>
         </div>
     );
 }

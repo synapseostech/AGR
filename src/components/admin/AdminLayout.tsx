@@ -12,7 +12,9 @@ import {
     Menu,
     X,
     ChevronRight,
-    Bell
+    Bell,
+    ImagePlus,
+    Package
 } from 'lucide-react';
 import styles from './AdminLayout.module.css';
 
@@ -26,15 +28,27 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     const [isSidebarOpen, setIsSidebarOpen] = React.useState(true);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
-    const menuItems = [
-        { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
-        { icon: FolderKanban, label: 'Projects', path: '/admin/projects' },
-        { icon: CalendarDays, label: 'Events', path: '/admin/events' },
-        { icon: BookOpenText, label: 'Stories', path: '/admin/stories' },
-        { icon: ImageIcon, label: 'Media', path: '/admin/media' },
-        { icon: Mail, label: 'Subscribers', path: '/admin/subscriptions' },
-        { icon: MessageSquare, label: 'Messages', path: '/admin/contacts' },
+    // Grouped so the admin can find things by what they want to do.
+    const menuGroups = [
+        { title: null, items: [
+            { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
+        ] },
+        { title: 'Website content', items: [
+            { icon: ImagePlus, label: 'Program Photos', path: '/admin/program-photos' },
+            { icon: FolderKanban, label: 'Program Updates', path: '/admin/projects' },
+            { icon: BookOpenText, label: 'Stories', path: '/admin/stories' },
+            { icon: CalendarDays, label: 'Events', path: '/admin/events' },
+            { icon: ImageIcon, label: 'Gallery & Media', path: '/admin/media' },
+        ] },
+        { title: 'Shop', items: [
+            { icon: Package, label: 'Product Catalogue', path: '/admin/products' },
+        ] },
+        { title: 'People', items: [
+            { icon: MessageSquare, label: 'Messages', path: '/admin/contacts' },
+            { icon: Mail, label: 'Subscribers', path: '/admin/subscriptions' },
+        ] },
     ];
+    const menuItems = menuGroups.flatMap((group) => group.items);
 
     const handleLogout = async () => {
         try {
@@ -72,7 +86,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 </div>
 
                 <nav className={styles.nav}>
-                    {menuItems.map((item) => {
+                    {menuGroups.map((group) => (
+                    <React.Fragment key={group.title ?? 'main'}>
+                    {group.title && isSidebarOpen && <p className={styles.navSection}>{group.title}</p>}
+                    {group.items.map((item) => {
                         const isActive = location.pathname === item.path;
                         return (
                             <Link 
@@ -87,6 +104,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                             </Link>
                         );
                     })}
+                    </React.Fragment>
+                    ))}
                 </nav>
 
                 <div className={styles.sidebarFooter}>

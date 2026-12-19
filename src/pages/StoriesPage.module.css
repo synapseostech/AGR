@@ -3,11 +3,8 @@
 }
 
 .storyGrid {
-    padding: 80px 8%;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 2.5rem;
-    background: var(--bg-color);
+    padding: 80px clamp(1rem, 5vw, 8%);
+    background: transparent;
 }
 
 @media (max-width: 768px) {
@@ -122,9 +119,53 @@
 
 .storyGridInner {
     display: grid;
-    grid-template-columns: inherit;
-    gap: inherit;
-    margin-top: 80px;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+/* ─── Circle panel stories ─── */
+.storyBlock {
+    position: relative;
+    isolation: isolate;
+}
+
+.circleMeta {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.circleMeta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.storyBody {
+    margin: -2.5rem clamp(0.75rem, 4vw, 3rem) 0;
+    padding: clamp(3.25rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: -1;
+}
+
+@media (max-width: 768px) {
+    .storyBody {
+        margin: 0;
+        padding: 1.5rem 1.25rem;
+        border-radius: var(--radius-lg);
+        z-index: auto;
+    }
 }
 
 /* ─── CTA Banner ─── */

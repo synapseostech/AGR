@@ -33,6 +33,7 @@ const AdminProjectsPage = lazy(() => import('@/pages/admin/ProjectsPage'));
 const AdminEventsPage = lazy(() => import('@/pages/admin/EventsPage'));
 const AdminStoriesPage = lazy(() => import('@/pages/admin/StoriesPage'));
 const AdminMediaPage = lazy(() => import('@/pages/admin/MediaPage'));
+const AdminProgramPhotosPage = lazy(() => import('@/pages/admin/ProgramPhotosPage'));
 const AdminProductsPage = lazy(() => import('@/pages/admin/ProductsPage'));
 const AdminSubscriptionsPage = lazy(() => import('@/pages/admin/SubscriptionsPage'));
 const AdminContactsPage = lazy(() => import('@/pages/admin/ContactsPage'));
@@ -84,6 +85,7 @@ function AppRoutes({ isIOSDevice }: { isIOSDevice: boolean }) {
               <Route path="/admin/events" element={<AdminEventsPage />} />
               <Route path="/admin/stories" element={<AdminStoriesPage />} />
               <Route path="/admin/media" element={<AdminMediaPage />} />
+              <Route path="/admin/program-photos" element={<AdminProgramPhotosPage />} />
               <Route path="/admin/products" element={<AdminProductsPage />} />
               <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
               <Route path="/admin/contacts" element={<AdminContactsPage />} />

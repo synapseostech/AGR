@@ -79,6 +79,16 @@ async function loadProductRows(supabase: ReturnType<typeof getAdminSupabase>) {
     return (data || []) as Array<Record<string, unknown>>;
 }
 
+// Admin-chosen page photos; best-effort like products.
+async function loadSiteImageRows(supabase: ReturnType<typeof getAdminSupabase>) {
+    const { data, error } = await supabase.from('site_images').select('key, image_url');
+    if (error) {
+        console.warn('GET /api/public/data site_images unavailable:', error.message);
+        return [] as Array<Record<string, unknown>>;
+    }
+    return (data || []) as Array<Record<string, unknown>>;
+}
+
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -89,12 +99,13 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
         const supabase = getAdminSupabase();
         await ensureMediaBucketPublic(supabase);
 
-        const [storiesRes, mediaRes, projectsRes, eventsRes, productRows] = await Promise.all([
+        const [storiesRes, mediaRes, projectsRes, eventsRes, productRows, siteImageRows] = await Promise.all([
             loadOrderedRows(supabase, 'stories', 'created_at', false),
             loadMediaRows(supabase),
             loadOrderedRows(supabase, 'projects', 'pillar_number', true),
             loadOrderedRows(supabase, 'events', 'event_date', true),
             loadProductRows(supabase),
+            loadSiteImageRows(supabase),
         ]);
 
         const queryErrors = [storiesRes.error, mediaRes.error, projectsRes.error, eventsRes.error]
@@ -158,6 +169,11 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
         const projects = await withAccessibleMediaUrls(supabase, projectsRes.data || [], ['image_url']);
 
         const products = await withAccessibleMediaUrls(supabase, productRows, ['image_url']);
+        const siteImages = Object.fromEntries(
+            (await withAccessibleMediaUrls(supabase, siteImageRows, ['image_url']))
+                .filter((row) => typeof row.key === 'string' && typeof row.image_url === 'string' && row.image_url)
+                .map((row) => [row.key as string, row.image_url as string]),
+        );
 
         return res.json({
             stories,
@@ -165,6 +181,7 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
             projects,
             events,
             products,
+            siteImages,
         });
     } catch (err) {
         console.error('GET /api/public/data error:', err);

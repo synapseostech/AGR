@@ -64,10 +64,21 @@
 
 .nav {
     flex: 1;
-    padding: 24px 12px;
+    padding: 20px 12px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+    overflow-y: auto;
+}
+
+.navSection {
+    margin: 14px 0 2px;
+    padding: 0 16px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .navItem {

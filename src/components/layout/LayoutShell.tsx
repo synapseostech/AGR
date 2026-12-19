@@ -1,6 +1,7 @@
 import Preloader from '@/components/Preloader';
 import Footer from './Footer';
 import Navbar from './Navbar';
+import CatalogueBubble from './CatalogueBubble';
 import styles from './layout.module.css';
 
 export default function LayoutShell({
@@ -22,6 +23,7 @@ export default function LayoutShell({
       <Navbar />
       <main className={styles.mainContent}>{children}</main>
       <Footer />
+      <CatalogueBubble />
     </div>
   );
 }

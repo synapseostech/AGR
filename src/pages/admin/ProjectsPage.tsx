@@ -12,6 +12,7 @@ import {
     AlertCircle,
     Save
 } from 'lucide-react';
+import { AdminSessionExpiredError, uploadAdminMedia } from '@/lib/admin-upload';
 import styles from './ProjectsPage.module.css';
 
 type ProjectItem = { 
@@ -66,15 +67,13 @@ export default function AdminProjectsPage() {
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files || e.target.files.length === 0) return;
         setUploadingImage(true);
-        const uploadData = new FormData();
-        uploadData.append('file', e.target.files[0]);
-        uploadData.append('description', `Project image for pillar ${editingPillar}`);
         try {
-            const res = await fetch('/api/admin/media', { method: 'POST', body: uploadData });
-            const data = await res.json();
-            if (res.ok && data.media?.url) setFormData(prev => ({ ...prev, image_url: data.media.url }));
-            else alert(data.error || 'Failed to upload image.');
-        } catch { alert('Upload error'); }
+            // Cover images are stored but kept out of the public gallery.
+            const { url } = await uploadAdminMedia(e.target.files[0], { register: false });
+            setFormData(prev => ({ ...prev, image_url: url }));
+        } catch (err) {
+            if (!(err instanceof AdminSessionExpiredError)) alert(err instanceof Error ? err.message : 'Failed to upload image.');
+        }
         finally { setUploadingImage(false); if (fileInputRef.current) fileInputRef.current.value = ''; }
     };
 
@@ -101,8 +100,8 @@ export default function AdminProjectsPage() {
         <div className={styles.container}>
             <div className={styles.pageHeader}>
                 <div>
-                    <h1 className={styles.pageTitle}>Core Programs & Pillars</h1>
-                    <p className={styles.pageSubtitle}>Manage the four central pillars of the African Girl Rise mission.</p>
+                    <h1 className={styles.pageTitle}>Program Updates</h1>
+                    <p className={styles.pageSubtitle}>Active updates appear under &ldquo;Latest programme updates&rdquo; on the Programs page. To change the photo of one of the six main programmes, use Program Photos.</p>
                 </div>
             </div>
 

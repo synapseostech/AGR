@@ -32,6 +32,8 @@ export type PublicCmsData = {
     projects: PublicProject[];
     events: PublicEvent[];
     products: PublicProduct[];
+    /** Admin-chosen page photos, e.g. siteImages['program:rise-rooms']. */
+    siteImages: Record<string, string>;
 };
 
 function asArray<T>(value: unknown): T[] {
@@ -52,6 +54,7 @@ export async function fetchPublicCms(): Promise<PublicCmsData> {
         events?: PublicEvent[] | null;
         projects?: PublicProject[] | null;
         products?: unknown;
+        siteImages?: unknown;
     };
 
     if (!response.ok) {
@@ -75,5 +78,12 @@ export async function fetchPublicCms(): Promise<PublicCmsData> {
         throw new Error(payload.error);
     }
 
-    return { media, stories, projects, events, products };
+    const siteImages: Record<string, string> = {};
+    if (payload.siteImages && typeof payload.siteImages === 'object') {
+        for (const [key, value] of Object.entries(payload.siteImages as Record<string, unknown>)) {
+            if (typeof value === 'string' && value) siteImages[key] = value;
+        }
+    }
+
+    return { media, stories, projects, events, products, siteImages };
 }

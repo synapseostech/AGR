@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { requireAdminSession, checkSupabaseAdminConfig } from '../src/lib/admin-api.js';
 
+import siteImagesHandler from '../src/lib/admin-api-routes/site-images.js';
 import productsHandler from '../src/lib/admin-api-routes/products.js';
 import contactsHandler from '../src/lib/admin-api-routes/contacts.js';
 import emailHandler from '../src/lib/admin-api-routes/email.js';
@@ -27,6 +28,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     try {
         switch (action) {
+            case 'site_images':
+                return await siteImagesHandler(req, res);
             case 'products':
                 return await productsHandler(req, res);
             case 'contacts':

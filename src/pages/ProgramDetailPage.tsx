@@ -1,4 +1,6 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { fetchPublicCms } from '@/lib/public-cms';
+import { PROGRAM_PHOTOS, resolveProgramPhoto } from '@/lib/program-photos';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Heart } from 'lucide-react';
 import { PROGRAM_DETAIL_MAP } from './programDetailData';
@@ -36,6 +38,17 @@ export default function ProgramDetailPage() {
     const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
     const { id } = useParams<{ id: string }>();
     const detail = id ? PROGRAM_DETAIL_MAP[id] : null;
+    const hasPhoto = Boolean(id && PROGRAM_PHOTOS.some((p) => p.id === id));
+    const [siteImages, setSiteImages] = useState<Record<string, string>>({});
+
+    useEffect(() => {
+        if (!hasPhoto) return undefined;
+        let mounted = true;
+        fetchPublicCms()
+            .then((data) => { if (mounted) setSiteImages(data.siteImages); })
+            .catch(() => { /* keep the built-in photo */ });
+        return () => { mounted = false; };
+    }, [hasPhoto]);
 
     if (!detail) {
         return (
@@ -54,8 +67,10 @@ export default function ProgramDetailPage() {
                         {detail.type === 'pillar' ? 'Core Pillar' : 'Core Program'}
                     </span>
                 }
-                title={<span className="text-gradient">{detail.title}</span>}
+                // Plain white reads better than the gradient on top of a photo.
+                title={hasPhoto ? detail.title : <span className="text-gradient">{detail.title}</span>}
                 description={detail.heroSubtitle}
+                backgroundImage={hasPhoto && id ? resolveProgramPhoto(id, siteImages).src : undefined}
             />
 
             {detail.philosophy && (
