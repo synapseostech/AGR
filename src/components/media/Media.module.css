@@ -1,0 +1,118 @@
+.videoFallback {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.4rem;
+    min-height: 220px;
+    width: 100%;
+    padding: 1.5rem;
+    color: #fff;
+    background: linear-gradient(145deg, hsl(var(--clr-accent-pink-raw)) 0%, hsl(var(--clr-accent-purple-raw)) 100%);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.videoFallback small {
+    opacity: 0.8;
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: rgba(26, 10, 18, 0.92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.25s ease;
+}
+
+.lightboxFigure {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Natural size, scaled down only when larger than the screen — never cropped or stretched. */
+.lightboxMedia {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 92vw);
+    max-height: calc(100vh - 9rem);
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    background: #120a0e;
+}
+
+.lightboxCaption {
+    display: grid;
+    gap: 0.2rem;
+    max-width: 60ch;
+    color: #fbf6f8;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+}
+
+.lightboxCaption span {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--clr-accent-pink-raw));
+}
+
+.lightboxCount {
+    color: rgba(251, 246, 248, 0.55);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+}
+
+.lightboxClose,
+.lightboxNav {
+    position: fixed;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightboxClose:hover,
+.lightboxNav:hover {
+    background: hsla(var(--clr-accent-pink-raw) / 0.55);
+    transform: scale(1.05);
+}
+
+.lightboxClose { top: 1.2rem; right: 1.2rem; }
+.lightboxNav { top: 50%; margin-top: -24px; }
+.lightboxPrev { left: 1.2rem; }
+.lightboxNext { right: 1.2rem; }
+
+@media (max-width: 640px) {
+    .lightboxNav { top: auto; bottom: 1.2rem; margin-top: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

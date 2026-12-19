@@ -110,6 +110,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 const url = normalizeMediaUrl(publicData.publicUrl);
                 if (!url) return res.status(500).json({ error: 'Unable to generate public URL.' });
 
+                // Product photos are stored but kept out of the public gallery.
+                if (body.register === false) {
+                    return res.status(201).json({ url, type: mediaType });
+                }
+
                 const eventId = typeof body.event_id === 'string' ? body.event_id.trim() : '';
                 const description = typeof body.description === 'string' ? body.description.trim() : '';
                 const { data, error: dbError } = await supabase.from('media').insert({

@@ -150,6 +150,36 @@
     color: var(--accent-cyan);
 }
 
+
+/* ─── Videos: each clip at its original aspect ratio ─── */
+.videoColumns {
+    columns: 3 300px;
+    column-gap: 1.1rem;
+}
+
+.videoCard {
+    display: inline-block; /* keeps a card whole inside a column (Safari-safe) */
+    width: 100%;
+    margin-bottom: 1.1rem;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+.videoFrame {
+    position: relative;
+    background: #0d1320;
+}
+
+.video {
+    display: block;
+    width: 100%;
+    height: auto; /* the video's own proportions decide the height */
+    max-height: 82vh;
+    max-height: 82svh;
+    object-fit: contain;
+    background: #0d1320;
+}
+
 @media (max-width: 768px) {
     .summaryBand,
     .gallerySection {
@@ -159,6 +189,10 @@
     .summaryBand,
     .galleryGrid {
         grid-template-columns: 1fr;
+    }
+
+    .videoColumns {
+        columns: 1;
     }
 
     .sectionHeader {

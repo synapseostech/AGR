@@ -224,22 +224,39 @@
 
 .stripTrack {
     display: flex;
-    gap: 1rem;
     width: max-content;
-    animation: marquee 18s linear infinite;
+    animation: marquee 28s linear infinite;
     will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .stripItem {
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+    margin-right: 1rem; /* margin, not gap: keeps the -50% loop seamless */
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid hsla(var(--clr-accent-pink-raw) / 0.22);
     border-radius: 999px;
-    background: hsla(var(--clr-accent-pink-raw) / 0.05);
-    font-size: 0.78rem;
+    background:
+        linear-gradient(135deg, hsla(var(--clr-accent-pink-raw) / 0.09), hsla(var(--clr-accent-purple-raw) / 0.06));
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-style: italic;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
+}
+
+.stripItem::before {
+    content: '✦';
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-style: normal;
+    color: var(--accent-pink);
 }
 
 .sectionIntro,
@@ -517,8 +534,8 @@
 }
 
 @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
 }
 
 /* ─── Image Marquee ─── */
@@ -536,10 +553,11 @@
 
 .imageMarqueeTrack {
     display: flex;
-    gap: 1.25rem;
     width: max-content;
     animation: marquee 55s linear infinite;
     will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .imageMarqueeTrackReverse {
@@ -547,14 +565,41 @@
     animation-duration: 62s;
 }
 
-.imageMarqueeSection:hover .imageMarqueeTrack {
-    animation-play-state: paused;
+/* The marquees are core to the page, so they keep moving on iPhones even when
+   the global iOS safe mode or reduced-motion rules switch other animation off. */
+.stripSection .stripTrack,
+.imageMarqueeSection .imageMarqueeTrack {
+    animation-name: marquee !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+}
+
+.stripSection .stripTrack { animation-duration: 28s !important; }
+.imageMarqueeSection .imageMarqueeTrack { animation-duration: 55s !important; }
+.imageMarqueeSection .imageMarqueeTrackReverse {
+    animation-name: marqueeReverse !important;
+    animation-duration: 62s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stripSection .stripTrack { animation-duration: 48s !important; }
+    .imageMarqueeSection .imageMarqueeTrack { animation-duration: 90s !important; }
+    .imageMarqueeSection .imageMarqueeTrackReverse { animation-duration: 100s !important; }
+}
+
+/* Pause on hover only where a real pointer exists: on iPhone a tap leaves
+   :hover stuck, which used to freeze the marquee. */
+@media (hover: hover) and (pointer: fine) {
+    .imageMarqueeSection:hover .imageMarqueeTrack {
+        animation-play-state: paused;
+    }
 }
 
 .imageMarqueeItem {
     width: 300px;
     height: 210px;
     flex-shrink: 0;
+    margin-right: 1.25rem; /* margin, not gap: keeps the -50% loop seamless */
     border-radius: 18px;
     overflow: hidden;
     border: 2px solid transparent;
@@ -566,6 +611,14 @@
     transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
 
+.imageMarqueeItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
 .imageMarqueeItem:hover {
     box-shadow:
         0 0 0 2px hsla(var(--clr-accent-pink-raw) / 0.55),
@@ -574,20 +627,14 @@
     transform: translateY(-4px) scale(1.025);
 }
 
-.imageMarqueeItem img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s ease;
-}
-
 .imageMarqueeItem:hover img {
     transform: scale(1.06);
 }
+}
 
 @keyframes marqueeReverse {
-    0%   { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
+    0%   { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 768px) {

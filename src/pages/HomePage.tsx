@@ -7,7 +7,6 @@ import AnimatedCounter from '@/components/AnimatedCounter';
 import EmpowerSlogan from '@/components/EmpowerSlogan';
 import { fetchPublicCms } from '@/lib/public-cms';
 import type { PublicMediaItem } from '@/lib/public-media';
-import MediaVideo from '@/components/media/MediaVideo';
 
 const DonationModal = lazy(() => import('@/components/DonationModal'));
 
@@ -94,7 +93,8 @@ export default function HomePage() {
         fetchPublicCms()
             .then((data) => {
                 if (!mounted) return;
-                setMedia(data.media.slice(0, 8));
+                // Videos live in the gallery; the home page shows recent photos only.
+                setMedia(data.media.filter((item) => item.type === 'image').slice(0, 8));
             })
             .catch(() => {
                 if (mounted) setMedia([]);
@@ -166,7 +166,7 @@ export default function HomePage() {
 
             <section className={styles.stripSection}>
                 <div className={styles.stripTrack}>
-                    {[...trustStrip, ...trustStrip].map((item, index) => (
+                    {[...trustStrip, ...trustStrip, ...trustStrip, ...trustStrip].map((item, index) => (
                         <span key={`${item}-${index}`} className={styles.stripItem}>
                             {item}
                         </span>
@@ -219,20 +219,22 @@ export default function HomePage() {
                     { src: '/images/worthy-dream.jpg',alt: 'A worthy dream' },
                     { src: '/images/hero-bg.jpg',     alt: 'Girls rising' },
                 ];
-                const dupeRow = (arr: typeof rowA) => [...arr, ...arr, ...arr];
+                // Two identical halves so the -50% loop lands exactly on a repeat.
+                // Each half holds the row twice to stay wider than large screens.
+                const dupeRow = (arr: typeof rowA) => [...arr, ...arr, ...arr, ...arr];
                 return (
                     <section className={styles.imageMarqueeSection} aria-hidden="true">
                         <div className={styles.imageMarqueeTrack}>
                             {dupeRow(rowA).map((img, i) => (
                                 <div key={`a-${i}`} className={styles.imageMarqueeItem}>
-                                    <img src={img.src} alt={img.alt} />
+                                    <img src={img.src} alt={img.alt} loading="eager" decoding="async" draggable={false} />
                                 </div>
                             ))}
                         </div>
                         <div className={`${styles.imageMarqueeTrack} ${styles.imageMarqueeTrackReverse}`}>
                             {dupeRow(rowB).map((img, i) => (
                                 <div key={`b-${i}`} className={styles.imageMarqueeItem}>
-                                    <img src={img.src} alt={img.alt} />
+                                    <img src={img.src} alt={img.alt} loading="eager" decoding="async" draggable={false} />
                                 </div>
                             ))}
                         </div>
@@ -254,11 +256,7 @@ export default function HomePage() {
                     <div className={styles.galleryGrid}>
                         {media.map((item) => (
                             <figure key={item.id} className={styles.galleryItem}>
-                                {item.type === 'video' ? (
-                                    <MediaVideo src={item.url} className={styles.galleryMedia} />
-                                ) : (
-                                    <img src={item.url} alt={item.description || 'African Girl Rise gallery moment'} className={styles.galleryMedia} loading="lazy" />
-                                )}
+                                <img src={item.url} alt={item.description || 'African Girl Rise gallery moment'} className={styles.galleryMedia} loading="lazy" />
                                 {item.description && <figcaption>{item.description}</figcaption>}
                             </figure>
                         ))}

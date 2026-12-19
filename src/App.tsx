@@ -13,6 +13,7 @@ const ProgramDetailPage = lazy(() => import('@/pages/ProgramDetailPage'));
 const StoriesPage = lazy(() => import('@/pages/StoriesPage'));
 const EventsPage = lazy(() => import('@/pages/EventsPage'));
 const GalleryPage = lazy(() => import('@/pages/GalleryPage'));
+const CataloguePage = lazy(() => import('@/pages/CataloguePage'));
 const PayPage = lazy(() => import('@/pages/PayPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const ContactAdvocatePage = lazy(() => import('@/pages/ContactAdvocatePage'));
@@ -32,6 +33,7 @@ const AdminProjectsPage = lazy(() => import('@/pages/admin/ProjectsPage'));
 const AdminEventsPage = lazy(() => import('@/pages/admin/EventsPage'));
 const AdminStoriesPage = lazy(() => import('@/pages/admin/StoriesPage'));
 const AdminMediaPage = lazy(() => import('@/pages/admin/MediaPage'));
+const AdminProductsPage = lazy(() => import('@/pages/admin/ProductsPage'));
 const AdminSubscriptionsPage = lazy(() => import('@/pages/admin/SubscriptionsPage'));
 const AdminContactsPage = lazy(() => import('@/pages/admin/ContactsPage'));
 
@@ -63,6 +65,7 @@ function AppRoutes({ isIOSDevice }: { isIOSDevice: boolean }) {
             <Route path="/stories" element={<StoriesPage />} />
             <Route path="/events" element={<EventsPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/catalogue" element={<CataloguePage />} />
             <Route path="/pay" element={<PayPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contact/advocate" element={<ContactAdvocatePage />} />
@@ -81,6 +84,7 @@ function AppRoutes({ isIOSDevice }: { isIOSDevice: boolean }) {
               <Route path="/admin/events" element={<AdminEventsPage />} />
               <Route path="/admin/stories" element={<AdminStoriesPage />} />
               <Route path="/admin/media" element={<AdminMediaPage />} />
+              <Route path="/admin/products" element={<AdminProductsPage />} />
               <Route path="/admin/subscriptions" element={<AdminSubscriptionsPage />} />
               <Route path="/admin/contacts" element={<AdminContactsPage />} />
             </Route>

@@ -90,6 +90,17 @@
     .desktopMenu { display: flex; }
 }
 
+/* Laptop widths: tighten so every menu item and the donate button fit. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .nav { gap: 1rem; padding: 0 1rem; }
+    .logo span { max-width: 9.5rem; }
+    .desktopMenu { gap: 0; }
+    .desktopMenu .link,
+    .desktopMenu .dropbtn { padding: 8px 9px; font-size: 0.86rem; }
+    .navActions { gap: 0.6rem; margin-left: 0.5rem; }
+    .navActions :global(.btn-premium) { padding: 0.7rem 1.05rem; font-size: 0.84rem; white-space: nowrap; }
+}
+
 /* ─── Nav link ─── */
 .link {
     position: relative;
@@ -226,6 +237,11 @@
     align-items: center;
     gap: 1rem;
     margin-left: 1.25rem;
+    flex-shrink: 0;
+}
+
+.navActions :global(.btn-premium) {
+    white-space: nowrap;
 }
 
 /* ─── Mobile right cluster ─── */

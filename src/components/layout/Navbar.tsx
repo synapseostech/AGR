@@ -1,6 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, BookOpen, Heart, Users, Scale, LayoutGrid, Star, Images, CalendarDays } from 'lucide-react';
+import { Menu, X, ChevronDown, BookOpen, Heart, Users, Scale, LayoutGrid, Star, Images, CalendarDays, ShoppingBag } from 'lucide-react';
 import { ModeToggle } from '@/components/ui/ModeToggle';
 import styles from './Navbar.module.css';
 
@@ -89,6 +89,7 @@ export default function Navbar() {
 
             <Link to="/events" className={`${styles.link} ${isActive('/events') ? styles.active : ''}`}>Events</Link>
             <Link to="/gallery" className={`${styles.link} ${isActive('/gallery') ? styles.active : ''}`}>Gallery</Link>
+            <Link to="/catalogue" className={`${styles.link} ${isActive('/catalogue') ? styles.active : ''}`}>Catalogue</Link>
             <Link to="/contact" className={`${styles.link} ${isActive('/contact') ? styles.active : ''}`}>Contact</Link>
 
             <div className={styles.navActions}>
@@ -181,6 +182,9 @@ export default function Navbar() {
           </Link>
           <Link to="/gallery" className={`${styles.mobileLink} ${isActive('/gallery') ? styles.mobileLinkActive : ''}`} onClick={closeMenu}>
             <Images size={17} /> Gallery
+          </Link>
+          <Link to="/catalogue" className={`${styles.mobileLink} ${isActive('/catalogue') ? styles.mobileLinkActive : ''}`} onClick={closeMenu}>
+            <ShoppingBag size={17} /> Catalogue
           </Link>
           <Link to="/contact" className={`${styles.mobileLink} ${isActive('/contact') ? styles.mobileLinkActive : ''}`} onClick={closeMenu}>
             Contact

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { MapPin, Mail, MessageSquare, Phone, Send, Clock } from 'lucide-react';
 import styles from './ContactPage.module.css';
 import PageHero from '../components/PageHero';
@@ -37,7 +38,9 @@ const TAB_DESCRIPTIONS: Record<ContactType, string> = {
 export default function ContactPage() {
     const [activeTab, setActiveTab] = useState<ContactType>('general');
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-    const [formData, setFormData] = useState<FormFields>(EMPTY_FORM);
+    const [searchParams] = useSearchParams();
+    // Product enquiries from the catalogue arrive with a prefilled message.
+    const [formData, setFormData] = useState<FormFields>(() => ({ ...EMPTY_FORM, message: searchParams.get('message')?.slice(0, 500) || '' }));
 
     const set = (field: keyof FormFields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
         setFormData(prev => ({ ...prev, [field]: e.target.value }));

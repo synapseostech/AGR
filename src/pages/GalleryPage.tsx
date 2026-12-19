@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Camera, CalendarDays, ImageOff, Images } from 'lucide-react';
+import { Camera, CalendarDays, Clapperboard, ImageOff, Images } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import { fetchPublicCms } from '@/lib/public-cms';
 import type { PublicMediaItem } from '@/lib/public-media';
@@ -44,6 +44,9 @@ export default function GalleryPage() {
             mounted = false;
         };
     }, []);
+
+    const photos = useMemo(() => media.filter((item) => item.type !== 'video'), [media]);
+    const videos = useMemo(() => media.filter((item) => item.type === 'video'), [media]);
 
     const stats = useMemo(() => {
         const imageCount = media.filter((item) => item.type === 'image').length;
@@ -108,19 +111,15 @@ export default function GalleryPage() {
                     </div>
                 )}
 
-                {!loading && !error && media.length > 0 && (
+                {!loading && !error && photos.length > 0 && (
                     <div className={styles.galleryGrid}>
-                        {media.map((item) => {
+                        {photos.map((item) => {
                             const date = formatMediaDate(item.created_at);
 
                             return (
                                 <figure key={`${item.eventTitle || 'gallery'}-${item.id}`} className={styles.mediaCard}>
                                     <div className={styles.mediaFrame}>
-                                        {item.type === 'video' ? (
-                                            <MediaVideo src={item.url} className={styles.media} />
-                                        ) : (
-                                            <img src={item.url} alt={item.description || item.eventTitle || 'African Girl Rise gallery image'} className={styles.media} loading="lazy" />
-                                        )}
+                                        <img src={item.url} alt={item.description || item.eventTitle || 'African Girl Rise gallery image'} className={styles.media} loading="lazy" />
                                         {item.eventTitle && <span className={styles.eventPill}>{item.eventTitle}</span>}
                                     </div>
                                     {(item.description || date) && (
@@ -140,6 +139,46 @@ export default function GalleryPage() {
                     </div>
                 )}
             </section>
+
+            {!loading && !error && videos.length > 0 && (
+                <section className={styles.gallerySection} id="videos">
+                    <div className={styles.sectionHeader}>
+                        <div>
+                            <span className="subheading">Videos</span>
+                            <h2 className="heading-section">Watch the work in motion.</h2>
+                        </div>
+                        <div className={styles.headerBadge}>
+                            <Clapperboard size={18} />
+                            <span>{videos.length} {videos.length === 1 ? 'video' : 'videos'}</span>
+                        </div>
+                    </div>
+
+                    {/* Columns let portrait and landscape clips sit together at their own proportions. */}
+                    <div className={styles.videoColumns}>
+                        {videos.map((item) => {
+                            const date = formatMediaDate(item.created_at);
+                            return (
+                                <figure key={`${item.eventTitle || 'video'}-${item.id}`} className={`${styles.mediaCard} ${styles.videoCard}`}>
+                                    <div className={styles.videoFrame}>
+                                        <MediaVideo src={item.url} className={styles.video} title={item.description || item.eventTitle || undefined} />
+                                    </div>
+                                    {(item.description || item.eventTitle || date) && (
+                                        <figcaption className={styles.caption}>
+                                            {(item.description || item.eventTitle) && <strong>{item.description || item.eventTitle}</strong>}
+                                            {date && (
+                                                <span>
+                                                    <CalendarDays size={14} />
+                                                    {date}
+                                                </span>
+                                            )}
+                                        </figcaption>
+                                    )}
+                                </figure>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

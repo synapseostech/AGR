@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Image as ImageIcon, BookOpen, Calendar, Users, LogOut, Menu, X, MessageSquare } from 'lucide-react';
+import { LayoutDashboard, Image as ImageIcon, BookOpen, Calendar, Users, LogOut, Menu, X, MessageSquare, Package } from 'lucide-react';
 import styles from './layout.module.css';
 
 export default function AdminSidebar() {
@@ -48,6 +48,10 @@ export default function AdminSidebar() {
                     <Link to="/admin/media" className={`${styles.navItem} ${pathname === '/admin/media' ? styles.active : ''}`}>
                         <ImageIcon size={20} />
                         <span>Media Library</span>
+                    </Link>
+                    <Link to="/admin/products" className={`${styles.navItem} ${pathname === '/admin/products' ? styles.active : ''}`}>
+                        <Package size={20} />
+                        <span>Product Catalogue</span>
                     </Link>
                     <Link to="/admin/stories" className={`${styles.navItem} ${pathname === '/admin/stories' ? styles.active : ''}`}>
                         <BookOpen size={20} />

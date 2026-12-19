@@ -1,0 +1,258 @@
+.page { width: 100%; }
+
+.intro,
+.tabs,
+.catalogue {
+    width: min(1280px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 2rem 0 0;
+}
+
+.introCard {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(120% 140% at 0% 0%, hsla(var(--clr-accent-pink-raw) / 0.1), transparent 60%),
+        var(--card-bg);
+    box-shadow: var(--shadow-soft);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.introCard svg { flex-shrink: 0; margin-top: 0.2rem; color: var(--accent-pink); }
+.introCard strong { color: var(--text-primary); }
+
+.tabs {
+    position: sticky;
+    top: calc(var(--nav-height) + 0.5rem);
+    z-index: 5;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-soft);
+    scrollbar-width: none;
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--transition-base), color var(--transition-base);
+}
+
+.tab:hover { color: var(--accent-pink); }
+
+.tab span {
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: hsla(var(--clr-accent-pink-raw) / 0.12);
+    color: var(--accent-pink);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.tabActive {
+    background: var(--gradient-primary);
+    color: #fff;
+    box-shadow: 0 8px 22px hsla(var(--clr-accent-pink-raw) / 0.28);
+}
+
+.tabActive:hover { color: #fff; }
+.tabActive span { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+.catalogue { padding: 3rem 0 6rem; }
+
+.category { padding-top: 2rem; scroll-margin-top: calc(var(--nav-height) + 5rem); }
+.category + .category { margin-top: 2.5rem; border-top: 1px solid var(--border-color); }
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+}
+
+.categoryHeader p {
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.categoryNumber {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    color: var(--accent-pink);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.4rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+
+.cardImage {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    padding: 1rem;
+    border: 0;
+    color: var(--accent-pink);
+    background:
+        radial-gradient(80% 80% at 50% 40%, hsla(var(--clr-accent-pink-raw) / 0.1), transparent 70%),
+        var(--surface-elevated);
+    cursor: zoom-in;
+}
+
+.cardImage:disabled { cursor: default; }
+
+/* Product photos keep their original proportions. */
+.cardImage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+.cardBody {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    flex: 1;
+    padding: 1.3rem 1.4rem 0.4rem;
+}
+
+.cardTitleRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.cardTitleRow h3 {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.price {
+    flex-shrink: 0;
+    color: var(--accent-pink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.description { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.6; }
+
+.features { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+
+.features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.features svg { flex-shrink: 0; margin-top: 0.2rem; color: var(--accent-pink); }
+
+.sizes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.sizes span {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-primary);
+    font-size: 0.78rem;
+}
+
+.enquire {
+    margin: 1.1rem 1.4rem 1.4rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    color: var(--accent-pink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background var(--transition-base), color var(--transition-base);
+}
+
+.enquire:hover { background: var(--gradient-primary); color: #fff; border-color: transparent; }
+
+.state {
+    display: grid;
+    place-items: center;
+    gap: 1rem;
+    min-height: 260px;
+    padding: 2.5rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    text-align: center;
+}
+
+.state svg { color: var(--accent-pink); }
+.state p { max-width: 48ch; }
+
+@media (max-width: 768px) {
+    .intro, .tabs, .catalogue { width: calc(100% - 1.5rem); }
+    .intro { grid-template-columns: 1fr; }
+    .tabs { border-radius: 18px; }
+    .categoryNumber { width: 52px; height: 52px; font-size: 1.3rem; }
+}

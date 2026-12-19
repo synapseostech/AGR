@@ -63,6 +63,22 @@ async function loadMediaRows(supabase: ReturnType<typeof getAdminSupabase>) {
     return supabase.from('media').select('*').order('created_at', { ascending: false });
 }
 
+// The products table arrives with a later migration; a missing table must not
+// take the rest of the public site down, so it loads best-effort.
+async function loadProductRows(supabase: ReturnType<typeof getAdminSupabase>) {
+    const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('status', 'published')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+    if (error) {
+        console.warn('GET /api/public/data products unavailable:', error.message);
+        return [] as Array<Record<string, unknown>>;
+    }
+    return (data || []) as Array<Record<string, unknown>>;
+}
+
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -73,11 +89,12 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
         const supabase = getAdminSupabase();
         await ensureMediaBucketPublic(supabase);
 
-        const [storiesRes, mediaRes, projectsRes, eventsRes] = await Promise.all([
+        const [storiesRes, mediaRes, projectsRes, eventsRes, productRows] = await Promise.all([
             loadOrderedRows(supabase, 'stories', 'created_at', false),
             loadMediaRows(supabase),
             loadOrderedRows(supabase, 'projects', 'pillar_number', true),
             loadOrderedRows(supabase, 'events', 'event_date', true),
+            loadProductRows(supabase),
         ]);
 
         const queryErrors = [storiesRes.error, mediaRes.error, projectsRes.error, eventsRes.error]
@@ -140,11 +157,14 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
 
         const projects = await withAccessibleMediaUrls(supabase, projectsRes.data || [], ['image_url']);
 
+        const products = await withAccessibleMediaUrls(supabase, productRows, ['image_url']);
+
         return res.json({
             stories,
             media,
             projects,
             events,
+            products,
         });
     } catch (err) {
         console.error('GET /api/public/data error:', err);
